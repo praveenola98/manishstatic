@@ -451,10 +451,10 @@ export const SEED_SITE_CONTENT: SiteContentBundle = {
     logoMediaId: 'media-logo-main',
     faviconMediaId: 'media-logo-main',
     promoBannerMediaId: 'media-process-kundali',
-    showPromoBanner: false,
+    showPromoBanner: true,
     promoBannerText: {
-      hi: 'नववर्ष और विशेष मुहूर्त परामर्श के लिए पूछताछ खुली है',
-      en: 'Personal consultation inquiries open for upcoming auspicious dates',
+      hi: 'पहला परामर्श बिल्कुल निःशुल्क — आज ही अपना व्यक्तिगत मार्गदर्शन सत्र बुक करें',
+      en: 'First Consultation Free — Book Your Personal Guidance Session Today',
     },
     servicesHeader: {
       eyebrow: { hi: 'जहाँ आपकी बात शुरू होती है', en: 'Where your story begins' },

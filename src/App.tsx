@@ -10,9 +10,7 @@ import { PublicWebsite } from './components/PublicWebsite';
 const LANG_STORAGE_KEY = 'manish_astrology_lang';
 
 export default function App() {
-  const [currentPath, setCurrentPath] = useState<string>(() =>
-    typeof window !== 'undefined' ? window.location.pathname : '/'
-  );
+  const [currentPath, setCurrentPath] = useState<string>('/');
   const [language, setLanguage] = useState<Language>(() => {
     if (typeof window !== 'undefined') {
       const saved = window.localStorage.getItem(LANG_STORAGE_KEY);
@@ -22,8 +20,20 @@ export default function App() {
   });
 
   useEffect(() => {
+    if (typeof window !== 'undefined') {
+      if ('scrollRestoration' in window.history) {
+        window.history.scrollRestoration = 'manual';
+      }
+      if (window.location.pathname !== '/' || window.location.hash) {
+        window.history.replaceState({}, '', '/');
+      }
+      window.scrollTo({ top: 0, left: 0, behavior: 'instant' });
+      requestAnimationFrame(() =>
+        window.scrollTo({ top: 0, left: 0, behavior: 'instant' })
+      );
+    }
     const onPopState = () => {
-      setCurrentPath(window.location.pathname);
+      setCurrentPath(window.location.pathname || '/');
     };
     window.addEventListener('popstate', onPopState);
     return () => window.removeEventListener('popstate', onPopState);

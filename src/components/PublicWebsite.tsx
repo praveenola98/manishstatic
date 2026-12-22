@@ -219,16 +219,6 @@ export function PublicWebsite({
         </div>
       </div>
 
-      {/* Optional Promotional Banner managed via Admin */}
-      {content.settings.showPromoBanner && (
-        <div className="bg-[#F4EAD6] border-b border-[#E5D6BC] px-6 py-2.5">
-          <div className="max-w-6xl mx-auto flex items-center justify-center gap-3 text-xs font-medium text-[#79131E]">
-            <Sparkles className="w-4 h-4 shrink-0" aria-hidden="true" />
-            <span>{pickLocalized(content.settings.promoBannerText, language)}</span>
-          </div>
-        </div>
-      )}
-
       {/* Main Header (3-zone Top Bar Contract) */}
       <header className="relative z-40 bg-[#FCF7EE]/95 backdrop-blur-sm border-b border-[#EADBC1]">
         <div className="max-w-7xl mx-auto px-3 sm:px-6 h-[68px] sm:h-[72px] flex items-center justify-between gap-2 sm:gap-4 lg:gap-8">
@@ -1186,7 +1176,11 @@ export function PublicWebsite({
       </main>
 
       {/* FOOTER */}
-      <footer className="bg-[#F4EAD6] text-[#2A1400] border-t border-[#E5D6BC] px-4 sm:px-6 pt-14 pb-10">
+      <footer
+        className={`bg-[#F4EAD6] text-[#2A1400] border-t border-[#E5D6BC] px-4 sm:px-6 pt-14 ${
+          content.settings.showPromoBanner ? 'pb-24' : 'pb-10'
+        }`}
+      >
         <div className="max-w-6xl mx-auto grid grid-cols-1 md:grid-cols-12 gap-10 pb-10 border-b border-[#DFC9A6]">
           <div className="md:col-span-5 space-y-4">
             <CmsImage
@@ -1303,8 +1297,54 @@ export function PublicWebsite({
         </div>
       </footer>
 
+      {/* Fixed Bottom Right-to-Left Free Consultation Banner */}
+      {content.settings.showPromoBanner && (
+        <div
+          className="fixed bottom-0 left-0 right-0 z-30 w-full bg-gradient-to-r from-[#D4941E] via-[#F2C95A] to-[#D4941E] text-[#2A1400] border-t-2 border-[#79131E] overflow-hidden marquee-pause-on-hover cursor-pointer shadow-[0_-4px_16px_rgba(42,20,0,0.2)]"
+          role="button"
+          tabIndex={0}
+          onClick={() => openInquiryModal()}
+          onKeyDown={(e) => {
+            if (e.key === 'Enter' || e.key === ' ') {
+              e.preventDefault();
+              openInquiryModal();
+            }
+          }}
+          aria-label={pickLocalized(content.settings.promoBannerText, language)}
+        >
+          <div className="marquee-track marquee-left py-2.5" style={{ animationDuration: '26s' }}>
+            {[0, 1].map((dupIdx) => (
+              <div
+                key={dupIdx}
+                className="flex items-center shrink-0"
+                aria-hidden={dupIdx === 1}
+              >
+                {[0, 1, 2, 3].map((itemIdx) => (
+                  <span
+                    key={itemIdx}
+                    className="inline-flex items-center gap-3 px-8 text-xs sm:text-sm font-bold tracking-[0.03em] whitespace-nowrap"
+                  >
+                    <Sparkles className="w-4 h-4 text-[#79131E] shrink-0" aria-hidden="true" />
+                    <span className="text-[#2A1400]">
+                      {pickLocalized(content.settings.promoBannerText, language)}
+                    </span>
+                    <span className="inline-flex items-center rounded-full bg-[#79131E] px-2.5 py-0.5 text-[11px] font-semibold text-[#FCF7EE]">
+                      {isHi ? 'अभी बुक करें' : 'Book Free'}
+                    </span>
+                  </span>
+                ))}
+              </div>
+            ))}
+          </div>
+        </div>
+      )}
+
       {/* Floating WhatsApp & Call Quick Actions */}
-      <div className="fixed bottom-5 right-5 z-40 flex flex-col gap-2.5">
+      <div
+        className={`fixed right-5 z-40 flex flex-col gap-2.5 ${
+          content.settings.showPromoBanner ? 'bottom-16' : 'bottom-5'
+        }`}
+      >
         <a
           href={`tel:${content.footer.phoneNumber.replace(/\s+/g, '')}`}
           aria-label={isHi ? `कॉल करें ${content.footer.phoneNumber}` : `Call ${content.footer.phoneNumber}`}
