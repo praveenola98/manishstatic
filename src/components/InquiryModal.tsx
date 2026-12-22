@@ -1,4 +1,4 @@
-import { useEffect, useState } from 'react';
+import { useEffect, useRef, useState } from 'react';
 import { ArrowUpRight, CheckCircle2, Lock, Mail, MessageCircle, Phone, X } from 'lucide-react';
 import type { InquiryPayload, Language, PackageItem, ServiceItem } from '../types/cms';
 import { pickLocalized, validateInquiryPayload } from '../utils/cmsValidation';
@@ -62,19 +62,34 @@ export function InquiryModal({
     language,
   });
 
+  const onCloseRef = useRef(onClose);
   useEffect(() => {
-    if (isOpen) {
-      setStep(1);
-      setSubmittedId(null);
-      setServerError(null);
-      setFieldErrors({});
-      setForm((prev) => ({
-        ...prev,
-        consultationTopic: initialTopic || prev.consultationTopic,
-        preferredFormat: initialFormat || prev.preferredFormat,
-        language,
-      }));
-    }
+    onCloseRef.current = onClose;
+  }, [onClose]);
+
+  useEffect(() => {
+    if (!isOpen) return;
+    setStep(1);
+    setSubmittedId(null);
+    setServerError(null);
+    setFieldErrors({});
+    setForm((prev) => ({
+      ...prev,
+      consultationTopic: initialTopic || prev.consultationTopic,
+      preferredFormat: initialFormat || prev.preferredFormat,
+      language,
+    }));
+
+    const prevOverflow = document.body.style.overflow;
+    document.body.style.overflow = 'hidden';
+    const handleKeyDown = (e: KeyboardEvent) => {
+      if (e.key === 'Escape') onCloseRef.current();
+    };
+    window.addEventListener('keydown', handleKeyDown);
+    return () => {
+      document.body.style.overflow = prevOverflow;
+      window.removeEventListener('keydown', handleKeyDown);
+    };
   }, [isOpen, initialTopic, initialFormat, language]);
 
   if (!isOpen) return null;
@@ -236,33 +251,37 @@ export function InquiryModal({
 
   return (
     <div
-      className="fixed inset-0 z-50 flex items-center justify-center bg-black/60 backdrop-blur-[2px] p-4 overflow-y-auto"
+      className="fixed inset-0 z-50 flex items-center justify-center bg-black/60 backdrop-blur-[2px] p-2 sm:p-4"
       role="dialog"
       aria-modal="true"
       aria-labelledby="inquiry-modal-title"
+      onClick={onClose}
     >
-      <div className="relative w-full max-w-2xl rounded-2xl bg-[#FCF7EE] shadow-2xl border border-[#DFC9A6] overflow-hidden my-6">
-        {/* Top Crimson Header */}
-        <div className="bg-gradient-to-r from-[#5E0D16] via-[#79131E] to-[#8C1D29] px-6 py-5 flex items-center justify-between text-[#FCF7EE]">
-          <h2 id="inquiry-modal-title" className="font-display text-2xl sm:text-3xl font-medium">
+      <div
+        className="relative w-full max-w-2xl max-h-[calc(100dvh-1rem)] sm:max-h-[calc(100dvh-2rem)] flex flex-col rounded-2xl bg-[#FCF7EE] shadow-2xl border border-[#DFC9A6] overflow-hidden"
+        onClick={(e) => e.stopPropagation()}
+      >
+        {/* Pinned Top Crimson Header */}
+        <div className="shrink-0 bg-gradient-to-r from-[#5E0D16] via-[#79131E] to-[#8C1D29] px-4 py-3 sm:px-6 sm:py-4 flex items-center justify-between gap-3 text-[#FCF7EE]">
+          <h2 id="inquiry-modal-title" className="font-display text-xl sm:text-2xl md:text-3xl font-medium leading-tight">
             {isHi ? 'आपका प्रश्न समय का अधिकारी है।' : 'Your question deserves time.'}
           </h2>
           <button
             type="button"
             onClick={onClose}
             aria-label={isHi ? 'पूछताछ विंडो बंद करें' : 'Close inquiry modal'}
-            className="p-2 rounded-full text-[#FCF7EE]/85 hover:text-white hover:bg-white/10 transition-colors"
+            className="w-9 h-9 shrink-0 inline-flex items-center justify-center rounded-full bg-white/15 text-[#FCF7EE] hover:text-white hover:bg-white/25 active:bg-white/30 transition-colors"
           >
             <X className="w-5 h-5" />
           </button>
         </div>
 
         {submittedId ? (
-          <div className="p-8 text-center space-y-4">
+          <div className="flex-1 overflow-y-auto overscroll-contain p-6 sm:p-8 text-center space-y-4">
             <div className="w-14 h-14 mx-auto rounded-full bg-[#F4EAD6] border border-[#D4B46A] flex items-center justify-center text-[#79131E]">
               <CheckCircle2 className="w-8 h-8" />
             </div>
-            <h3 className="font-display text-3xl text-[#111629]">
+            <h3 className="font-display text-2xl sm:text-3xl text-[#111629]">
               {isHi ? 'आपकी पूछताछ भेज दी गई है' : 'Your Inquiry Has Been Sent'}
             </h3>
             <p className="text-sm font-medium text-[#79131E] tabular-nums">
@@ -300,10 +319,12 @@ export function InquiryModal({
             </button>
           </div>
         ) : (
-          <form onSubmit={handleSubmit} className="p-6 sm:p-8 space-y-6">
+          <form onSubmit={handleSubmit} className="flex flex-col flex-1 min-h-0">
+            {/* Scrollable Body */}
+            <div className="flex-1 overflow-y-auto overscroll-contain min-h-0 px-4 py-3 sm:px-6 sm:py-5 space-y-3.5 sm:space-y-5">
             {/* Step Progress */}
-            <div className="space-y-3">
-              <div className="flex items-center justify-between text-[11px] font-semibold tracking-[0.14em] uppercase text-[#7A614B] tabular-nums">
+            <div className="space-y-2">
+              <div className="flex items-center justify-between text-[10px] sm:text-[11px] font-semibold tracking-[0.12em] uppercase text-[#7A614B] tabular-nums">
                 <span>{isHi ? `चरण 0${step} / 03` : `STEP 0${step} / 03`}</span>
                 <span>{isHi ? `${progressPct} पूर्ण` : `${progressPct} COMPLETE`}</span>
               </div>
@@ -313,11 +334,23 @@ export function InquiryModal({
                   style={{ width: progressPct }}
                 />
               </div>
-              <div className="grid grid-cols-3 gap-2 pt-1 text-xs">
+              <div className="grid grid-cols-3 gap-1.5 sm:gap-2 pt-0.5 text-[11px] sm:text-xs">
                 {[
-                  { n: 1 as const, label: isHi ? 'संपर्क विवरण' : 'Contact' },
-                  { n: 2 as const, label: isHi ? 'जन्म विवरण' : 'Birth details' },
-                  { n: 3 as const, label: isHi ? 'परामर्श' : 'Consultation' },
+                  {
+                    n: 1 as const,
+                    short: isHi ? 'संपर्क' : 'Contact',
+                    label: isHi ? 'संपर्क विवरण' : 'Contact',
+                  },
+                  {
+                    n: 2 as const,
+                    short: isHi ? 'जन्म' : 'Birth',
+                    label: isHi ? 'जन्म विवरण' : 'Birth details',
+                  },
+                  {
+                    n: 3 as const,
+                    short: isHi ? 'परामर्श' : 'Details',
+                    label: isHi ? 'परामर्श' : 'Consultation',
+                  },
                 ].map((item) => (
                   <button
                     key={item.n}
@@ -325,7 +358,7 @@ export function InquiryModal({
                     onClick={() => {
                       if (item.n < step) setStep(item.n);
                     }}
-                    className={`flex items-center gap-2 text-left py-1 ${
+                    className={`flex items-center gap-1.5 sm:gap-2 text-left py-0.5 ${
                       step === item.n
                         ? 'text-[#79131E] font-semibold'
                         : item.n < step
@@ -334,7 +367,7 @@ export function InquiryModal({
                     }`}
                   >
                     <span
-                      className={`inline-flex items-center justify-center w-5 h-5 rounded-full text-[11px] tabular-nums ${
+                      className={`inline-flex items-center justify-center w-5 h-5 shrink-0 rounded-full text-[10px] sm:text-[11px] tabular-nums ${
                         step === item.n
                           ? 'bg-[#79131E] text-[#FCF7EE]'
                           : 'border border-[#D7C5A8] text-[#7A614B]'
@@ -342,24 +375,25 @@ export function InquiryModal({
                     >
                       0{item.n}
                     </span>
-                    <span className="truncate">{item.label}</span>
+                    <span className="sm:hidden">{item.short}</span>
+                    <span className="hidden sm:inline truncate">{item.label}</span>
                   </button>
                 ))}
               </div>
             </div>
 
-            <div className="border-t border-[#EADBC1] pt-5">
+            <div className="border-t border-[#EADBC1] pt-3 sm:pt-4">
               {step === 1 && (
-                <div className="space-y-5">
-                  <div className="flex items-start gap-3">
-                    <span className="inline-flex items-center justify-center w-8 h-8 rounded-full bg-[#F4EAD6] border border-[#D4B46A] text-xs font-semibold text-[#79131E] shrink-0">
+                <div className="space-y-3 sm:space-y-4">
+                  <div className="flex items-start gap-2.5 sm:gap-3">
+                    <span className="inline-flex items-center justify-center w-7 h-7 sm:w-8 sm:h-8 rounded-full bg-[#F4EAD6] border border-[#D4B46A] text-xs font-semibold text-[#79131E] shrink-0">
                       01
                     </span>
                     <div>
-                      <h3 className="font-display text-2xl text-[#111629]">
+                      <h3 className="font-display text-xl sm:text-2xl leading-tight text-[#111629]">
                         {isHi ? 'संपर्क विवरण' : 'Contact details'}
                       </h3>
-                      <p className="text-xs text-[#6B5542]">
+                      <p className="text-[11px] sm:text-xs text-[#6B5542]">
                         {isHi
                           ? 'ताकि हमारी टीम आपसे व्यक्तिगत रूप से संपर्क कर सके।'
                           : 'So the team can get back to you personally.'}
@@ -367,7 +401,7 @@ export function InquiryModal({
                     </div>
                   </div>
 
-                  <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
+                  <div className="grid grid-cols-1 sm:grid-cols-2 gap-2.5 sm:gap-4">
                     <div>
                       <label htmlFor="inq-fullname" className="block text-xs font-semibold text-[#2A1400] mb-1">
                         {isHi ? 'पूरा नाम *' : 'Full Name *'}
@@ -726,14 +760,16 @@ export function InquiryModal({
               </div>
             )}
 
-            {/* Action Footer */}
-            <div className="flex flex-col items-center gap-3 pt-2 border-t border-[#EADBC1]">
-              <div className="flex items-center justify-center gap-3 w-full">
+            </div>
+
+            {/* Pinned Action Footer */}
+            <div className="shrink-0 flex flex-col items-center gap-2 sm:gap-2.5 px-4 py-2.5 sm:px-6 sm:py-3.5 border-t border-[#EADBC1] bg-[#FCF7EE]">
+              <div className="flex items-center justify-center gap-2.5 sm:gap-3 w-full">
                 {step > 1 && (
                   <button
                     type="button"
                     onClick={() => setStep(step === 3 ? 2 : 1)}
-                    className="rounded-full border border-[#D4B46A] px-5 py-2.5 text-sm font-medium text-[#2A1400] hover:bg-[#F4EAD6] transition-colors"
+                    className="rounded-full border border-[#D4B46A] px-4 sm:px-5 py-2 text-xs sm:text-sm font-medium text-[#2A1400] hover:bg-[#F4EAD6] transition-colors"
                   >
                     {isHi ? 'पिछला चरण' : 'Back'}
                   </button>
@@ -743,10 +779,10 @@ export function InquiryModal({
                   <button
                     type="button"
                     onClick={handleContinue}
-                    className="inline-flex items-center gap-3 rounded-full bg-[#79131E] pl-6 pr-2 py-2 text-base font-display font-medium text-[#FCF7EE] hover:bg-[#5E0D16] transition-colors shadow-md"
+                    className="inline-flex items-center gap-2.5 sm:gap-3 rounded-full bg-[#79131E] pl-5 pr-1.5 py-1.5 sm:pl-6 sm:pr-2 sm:py-2 text-sm sm:text-base font-display font-medium text-[#FCF7EE] hover:bg-[#5E0D16] transition-colors shadow-md"
                   >
                     <span>{isHi ? 'आगे बढ़ें' : 'Continue'}</span>
-                    <span className="inline-flex items-center justify-center w-8 h-8 rounded-full bg-[#D4B46A] text-[#2A1400]">
+                    <span className="inline-flex items-center justify-center w-7 h-7 sm:w-8 sm:h-8 rounded-full bg-[#D4B46A] text-[#2A1400]">
                       <ArrowUpRight className="w-4 h-4" />
                     </span>
                   </button>
@@ -754,7 +790,7 @@ export function InquiryModal({
                   <button
                     type="submit"
                     disabled={submitting}
-                    className="inline-flex items-center gap-3 rounded-full bg-[#79131E] pl-6 pr-2 py-2 text-base font-display font-medium text-[#FCF7EE] hover:bg-[#5E0D16] disabled:opacity-60 transition-colors shadow-md"
+                    className="inline-flex items-center gap-2.5 sm:gap-3 rounded-full bg-[#79131E] pl-5 pr-1.5 py-1.5 sm:pl-6 sm:pr-2 sm:py-2 text-sm sm:text-base font-display font-medium text-[#FCF7EE] hover:bg-[#5E0D16] disabled:opacity-60 transition-colors shadow-md"
                   >
                     <span>
                       {submitting
@@ -765,31 +801,31 @@ export function InquiryModal({
                           ? 'पूछताछ सबमिट करें'
                           : 'Submit Inquiry'}
                     </span>
-                    <span className="inline-flex items-center justify-center w-8 h-8 rounded-full bg-[#D4B46A] text-[#2A1400]">
+                    <span className="inline-flex items-center justify-center w-7 h-7 sm:w-8 sm:h-8 rounded-full bg-[#D4B46A] text-[#2A1400]">
                       <ArrowUpRight className="w-4 h-4" />
                     </span>
                   </button>
                 )}
               </div>
-              <div className="flex flex-wrap items-center justify-center gap-3 pt-1">
+              <div className="flex flex-wrap items-center justify-center gap-2 sm:gap-3">
                 <a
                   href={whatsappQuickHref}
                   target="_blank"
                   rel="noopener noreferrer"
-                  className="inline-flex items-center gap-1.5 rounded-full bg-[#1E7A4C]/10 border border-[#1E7A4C]/30 px-3.5 py-1.5 text-xs font-semibold text-[#165E3A] hover:bg-[#1E7A4C]/15 transition-colors"
+                  className="inline-flex items-center gap-1.5 rounded-full bg-[#1E7A4C]/10 border border-[#1E7A4C]/30 px-3 py-1 text-[11px] sm:text-xs font-semibold text-[#165E3A] hover:bg-[#1E7A4C]/15 transition-colors"
                 >
                   <MessageCircle className="w-3.5 h-3.5" aria-hidden="true" />
                   <span>{isHi ? 'WhatsApp करें' : 'WhatsApp'}</span>
                 </a>
                 <a
                   href={cleanPhoneHref}
-                  className="inline-flex items-center gap-1.5 rounded-full bg-[#79131E]/10 border border-[#79131E]/25 px-3.5 py-1.5 text-xs font-semibold text-[#79131E] hover:bg-[#79131E]/15 transition-colors"
+                  className="inline-flex items-center gap-1.5 rounded-full bg-[#79131E]/10 border border-[#79131E]/25 px-3 py-1 text-[11px] sm:text-xs font-semibold text-[#79131E] hover:bg-[#79131E]/15 transition-colors"
                 >
                   <Phone className="w-3.5 h-3.5" aria-hidden="true" />
                   <span>{isHi ? `कॉल करें (${contactPhone})` : `Call ${contactPhone}`}</span>
                 </a>
               </div>
-              <p className="flex items-center gap-1.5 text-[11px] text-[#7A614B]">
+              <p className="hidden sm:flex items-center gap-1.5 text-[11px] text-[#7A614B]">
                 <Lock className="w-3.5 h-3.5" aria-hidden="true" />
                 <span>
                   {isHi
