@@ -1213,8 +1213,8 @@ export const SEED_SITE_CONTENT: SiteContentBundle = {
       en: 'Personal Vedic Astrology Consultations',
     },
     instagramUrl: 'https://instagram.com',
-    phoneNumber: '+91 95217 72357',
-    whatsappNumber: '+91 95217 72357',
+    phoneNumber: '+91 95217 72359',
+    whatsappNumber: '+91 95217 72359',
     contactEmail: 'contact@manishjiastrologer.com',
     contactFormEndpoint: 'https://formspree.io/f/myejnrql',
     address: {
