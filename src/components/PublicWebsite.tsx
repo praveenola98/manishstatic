@@ -1338,6 +1338,7 @@ export function PublicWebsite({
         contactPhone={content.footer.phoneNumber}
         whatsappNumber={content.footer.whatsappNumber}
         contactEmail={content.footer.contactEmail || content.settings.adminNotifyEmail}
+        formEndpoint={content.footer.contactFormEndpoint}
         initialTopic={modalTopic}
         initialFormat={modalFormat}
       />

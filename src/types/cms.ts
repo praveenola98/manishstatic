@@ -270,6 +270,7 @@ export interface FooterConfig {
   phoneNumber: string;
   whatsappNumber: string;
   contactEmail?: string;
+  contactFormEndpoint?: string;
   address?: LocalizedText;
   privacyPolicy: LocalizedText;
   termsConditions: LocalizedText;
