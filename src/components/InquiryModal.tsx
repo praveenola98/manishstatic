@@ -13,6 +13,7 @@ interface InquiryModalProps {
   contactPhone: string;
   whatsappNumber: string;
   contactEmail: string;
+  formEndpoint?: string;
   initialTopic?: string;
   initialFormat?: string;
 }
@@ -33,6 +34,7 @@ export function InquiryModal({
   contactPhone,
   whatsappNumber,
   contactEmail,
+  formEndpoint,
   initialTopic = '',
   initialFormat = '',
 }: InquiryModalProps) {
@@ -168,47 +170,64 @@ export function InquiryModal({
       return;
     }
 
+    setFieldErrors({});
     setSubmitting(true);
     const refId = `MA-${Date.now().toString(36).toUpperCase().slice(-6)}`;
+    const usingCustomEndpoint = Boolean(
+      formEndpoint && formEndpoint.trim().startsWith('https://')
+    );
+    const payload: Record<string, string> = {
+      _subject: `New Consultation Inquiry from ${form.fullName.trim()} (${refId})`,
+      _replyto: form.email.trim(),
+      ...(usingCustomEndpoint ? {} : { _template: 'table', _captcha: 'false' }),
+      reference_id: refId,
+      full_name: form.fullName.trim(),
+      email: form.email.trim(),
+      phone: form.phone.trim(),
+      whatsapp: form.whatsapp.trim(),
+      date_of_birth: form.dateOfBirth,
+      time_of_birth: form.approximateBirthTime ? 'Approximate' : form.timeOfBirth,
+      place_of_birth: form.placeOfBirth.trim(),
+      consultation_topic: form.consultationTopic,
+      preferred_format: form.preferredFormat,
+      preferred_date: form.preferredDate,
+      preferred_time: form.preferredTime,
+      detailed_question: form.detailedQuestion.trim(),
+      language: language === 'hi' ? 'Hindi' : 'English',
+    };
+
+    const controller = new AbortController();
+    const timeoutId = window.setTimeout(() => controller.abort(), 10000);
+
     try {
-      const res = await fetch(`https://formsubmit.co/ajax/${encodeURIComponent(contactEmail)}`, {
+      const endpoint = usingCustomEndpoint
+        ? formEndpoint!.trim()
+        : `https://formsubmit.co/ajax/${encodeURIComponent(contactEmail)}`;
+
+      const res = await fetch(endpoint, {
         method: 'POST',
         headers: {
           'Content-Type': 'application/json',
           Accept: 'application/json',
         },
-        body: JSON.stringify({
-          _subject: `New Consultation Inquiry from ${form.fullName.trim()} (${refId})`,
-          _replyto: form.email.trim(),
-          _template: 'table',
-          _captcha: 'false',
-          reference_id: refId,
-          full_name: form.fullName.trim(),
-          email: form.email.trim(),
-          phone: form.phone.trim(),
-          whatsapp: form.whatsapp.trim(),
-          date_of_birth: form.dateOfBirth,
-          time_of_birth: form.approximateBirthTime ? 'Approximate' : form.timeOfBirth,
-          place_of_birth: form.placeOfBirth.trim(),
-          consultation_topic: form.consultationTopic,
-          preferred_format: form.preferredFormat,
-          preferred_date: form.preferredDate,
-          preferred_time: form.preferredTime,
-          detailed_question: form.detailedQuestion.trim(),
-          language: language === 'hi' ? 'Hindi' : 'English',
-        }),
+        body: JSON.stringify(payload),
+        signal: controller.signal,
       });
-      if (!res.ok) {
-        throw new Error('Email service returned an error');
+
+      const data = await res.json().catch(() => ({} as Record<string, unknown>));
+      if (!res.ok || data.success === false || data.success === 'false') {
+        const apiMsg = typeof data.message === 'string' ? data.message : '';
+        throw new Error(apiMsg || 'Email service returned an error');
       }
       setSubmittedId(refId);
     } catch {
       setServerError(
         isHi
-          ? 'सीधे ईमेल भेजने में समस्या आई। कृपया नीचे दिए गए Email, WhatsApp या Call बटन से तुरंत अपनी पूछताछ भेजें।'
-          : 'Could not send automatically right now. Please use the Email, WhatsApp, or Call button below to send your inquiry directly.'
+          ? 'सीधे सर्वर से ईमेल अभी उपलब्ध नहीं है। कृपया नीचे दिए गए Email, WhatsApp या Call बटन से अपनी भरी हुई पूछताछ 1 क्लिक में भेजें।'
+          : 'Automatic email service is currently unavailable. Please tap Email, WhatsApp, or Call below to send your filled inquiry in one click.'
       );
     } finally {
+      window.clearTimeout(timeoutId);
       setSubmitting(false);
     }
   };
@@ -648,7 +667,17 @@ export function InquiryModal({
                         <input
                           type="checkbox"
                           checked={form.consentAccepted}
-                          onChange={(e) => setForm({ ...form, consentAccepted: e.target.checked })}
+                          onChange={(e) => {
+                            const checked = e.target.checked;
+                            setForm({ ...form, consentAccepted: checked });
+                            if (checked && fieldErrors.consentAccepted) {
+                              setFieldErrors((prev) => {
+                                const next = { ...prev };
+                                delete next.consentAccepted;
+                                return next;
+                              });
+                            }
+                          }}
                           className="mt-0.5 rounded border-[#C8AE86] text-[#79131E] focus:ring-[#79131E]"
                         />
                         <span>

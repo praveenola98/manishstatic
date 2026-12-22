@@ -1216,6 +1216,7 @@ export const SEED_SITE_CONTENT: SiteContentBundle = {
     phoneNumber: '+91 95217 72357',
     whatsappNumber: '+91 95217 72357',
     contactEmail: 'contact@manishjiastrologer.com',
+    contactFormEndpoint: 'https://formspree.io/f/myejnrql',
     address: {
       hi: 'सीकर, राजस्थान, 332001',
       en: 'Sikar, Rajasthan, 332001',
