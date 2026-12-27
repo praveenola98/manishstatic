@@ -11,7 +11,7 @@ export const TALK_PAGE_CONFIG = {
   whatsappNumber: '919646072359',
   displayPhone: '+91-9646072359',
   whatsappMessage:
-    'Namaskar Pandit Ji, I want to consult about my love & relationship problem.',
+    'Namaste Pandit Ji 🙏 I would like to consult you for astrological guidance.',
   portraitImage: '/talk-assets/astro-manish.jpeg',
   zodiacWheelImage: '/talk-assets/astro-circle.svg',
 };
