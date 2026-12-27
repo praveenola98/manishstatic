@@ -1,4 +1,4 @@
-import { useEffect, useState } from 'react';
+import { useEffect, useRef, useState } from 'react';
 import type { Language } from './types/cms';
 import {
   SEED_SITE_CONTENT,
@@ -8,8 +8,15 @@ import {
 import { PublicWebsite } from './components/PublicWebsite';
 import { TalkWithAstroManishPage } from './components/TalkWithAstroManishPage';
 
+declare global {
+  interface Window {
+    gtag?: (...args: unknown[]) => void;
+  }
+}
+
 const LANG_STORAGE_KEY = 'manish_astrology_lang';
 const TALK_PAGE_PATH = '/talk-with-astro-manish';
+const GA_MEASUREMENT_ID = 'G-39Y4KXX5NG';
 
 function isTalkPagePath(pathname: string): boolean {
   const normalized = pathname.replace(/\/+$/, '').toLowerCase();
@@ -68,6 +75,20 @@ export default function App() {
     window.addEventListener('popstate', onPopState);
     return () => window.removeEventListener('popstate', onPopState);
   }, []);
+
+  // Track SPA route changes in GA4 without double-counting the initial page load
+  const hasTrackedInitial = useRef(false);
+  useEffect(() => {
+    if (!hasTrackedInitial.current) {
+      hasTrackedInitial.current = true;
+      return;
+    }
+    if (typeof window !== 'undefined' && typeof window.gtag === 'function') {
+      window.gtag('config', GA_MEASUREMENT_ID, {
+        page_path: currentPath,
+      });
+    }
+  }, [currentPath]);
 
   const navigate = (nextPath: string) => {
     if (window.location.pathname !== nextPath) {
