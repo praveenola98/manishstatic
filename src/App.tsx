@@ -6,11 +6,23 @@ import {
   STATIC_MEDIA_BY_ID,
 } from './data/siteData';
 import { PublicWebsite } from './components/PublicWebsite';
+import { TalkWithAstroManishPage } from './components/TalkWithAstroManishPage';
 
 const LANG_STORAGE_KEY = 'manish_astrology_lang';
+const TALK_PAGE_PATH = '/talk-with-astro-manish';
+
+function isTalkPagePath(pathname: string): boolean {
+  const normalized = pathname.replace(/\/+$/, '').toLowerCase();
+  return normalized === TALK_PAGE_PATH;
+}
 
 export default function App() {
-  const [currentPath, setCurrentPath] = useState<string>('/');
+  const [currentPath, setCurrentPath] = useState<string>(() => {
+    if (typeof window !== 'undefined' && isTalkPagePath(window.location.pathname)) {
+      return TALK_PAGE_PATH;
+    }
+    return '/';
+  });
   const [language, setLanguage] = useState<Language>(() => {
     if (typeof window !== 'undefined') {
       const saved = window.localStorage.getItem(LANG_STORAGE_KEY);
@@ -24,16 +36,34 @@ export default function App() {
       if ('scrollRestoration' in window.history) {
         window.history.scrollRestoration = 'manual';
       }
-      if (window.location.pathname !== '/' || window.location.hash) {
-        window.history.replaceState({}, '', '/');
+
+      if (isTalkPagePath(window.location.pathname)) {
+        // Normalize trailing slash while keeping user on /talk-with-astro-manish on refresh.
+        // On direct arrival (e.g. from an ad), inject '/' underneath so Back always goes to the main page.
+        if (!window.history.state?.talkGuard) {
+          window.history.replaceState({ page: 'home-fallback' }, '', '/');
+          window.history.pushState({ page: 'talk', talkGuard: true }, '', TALK_PAGE_PATH);
+        } else if (window.location.pathname !== TALK_PAGE_PATH) {
+          window.history.replaceState(window.history.state, '', TALK_PAGE_PATH);
+        }
+        setCurrentPath(TALK_PAGE_PATH);
+      } else {
+        if (window.location.pathname !== '/' || window.location.hash) {
+          window.history.replaceState({}, '', '/');
+        }
+        setCurrentPath('/');
       }
+
       window.scrollTo({ top: 0, left: 0, behavior: 'instant' });
       requestAnimationFrame(() =>
         window.scrollTo({ top: 0, left: 0, behavior: 'instant' })
       );
     }
+
     const onPopState = () => {
-      setCurrentPath(window.location.pathname || '/');
+      const path = window.location.pathname || '/';
+      setCurrentPath(isTalkPagePath(path) ? TALK_PAGE_PATH : path);
+      window.scrollTo({ top: 0, left: 0, behavior: 'instant' });
     };
     window.addEventListener('popstate', onPopState);
     return () => window.removeEventListener('popstate', onPopState);
@@ -41,7 +71,8 @@ export default function App() {
 
   const navigate = (nextPath: string) => {
     if (window.location.pathname !== nextPath) {
-      window.history.pushState({}, '', nextPath);
+      const state = isTalkPagePath(nextPath) ? { page: 'talk', talkGuard: true } : {};
+      window.history.pushState(state, '', nextPath);
       setCurrentPath(nextPath);
       window.scrollTo(0, 0);
     }
@@ -53,6 +84,10 @@ export default function App() {
       window.localStorage.setItem(LANG_STORAGE_KEY, nextLang);
     }
   };
+
+  if (isTalkPagePath(currentPath)) {
+    return <TalkWithAstroManishPage />;
+  }
 
   return (
     <PublicWebsite

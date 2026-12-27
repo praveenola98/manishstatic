@@ -1,0 +1,103 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 600 600" fill="none">
+  <defs>
+    <radialGradient id="wheelGlow" cx="50%" cy="50%" r="50%">
+      <stop offset="0%" stop-color="#FFE082" stop-opacity="0.32" />
+      <stop offset="72%" stop-color="#FFB300" stop-opacity="0.14" />
+      <stop offset="100%" stop-color="#980000" stop-opacity="0" />
+    </radialGradient>
+    <linearGradient id="goldStroke" x1="0" y1="0" x2="600" y2="600" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#FFF3C4" />
+      <stop offset="50%" stop-color="#FFD54F" />
+      <stop offset="100%" stop-color="#FFE082" />
+    </linearGradient>
+  </defs>
+
+  <circle cx="300" cy="300" r="295" fill="url(#wheelGlow)" />
+  <circle cx="300" cy="300" r="286" stroke="url(#goldStroke)" stroke-width="2.2" stroke-opacity="0.88" />
+  <circle cx="300" cy="300" r="274" stroke="url(#goldStroke)" stroke-width="1" stroke-dasharray="4 6" stroke-opacity="0.72" />
+  <circle cx="300" cy="300" r="244" stroke="url(#goldStroke)" stroke-width="2.2" stroke-opacity="0.88" />
+  <circle cx="300" cy="300" r="236" stroke="url(#goldStroke)" stroke-width="0.9" stroke-opacity="0.55" />
+  <circle cx="300" cy="300" r="212" stroke="url(#goldStroke)" stroke-width="1.5" stroke-opacity="0.75" />
+
+  <!-- 12 Vedic Rashi House Divisions -->
+  <g stroke="url(#goldStroke)" stroke-width="1.3" stroke-opacity="0.72">
+    <line x1="300" y1="14" x2="300" y2="88" />
+    <line x1="300" y1="512" x2="300" y2="586" />
+    <line x1="14" y1="300" x2="88" y2="300" />
+    <line x1="512" y1="300" x2="586" y2="300" />
+    <line x1="157" y1="52.3" x2="194" y2="116.4" />
+    <line x1="406" y1="483.6" x2="443" y2="547.7" />
+    <line x1="443" y1="52.3" x2="406" y2="116.4" />
+    <line x1="194" y1="483.6" x2="157" y2="547.7" />
+    <line x1="52.3" y1="157" x2="116.4" y2="194" />
+    <line x1="483.6" y1="406" x2="547.7" y2="443" />
+    <line x1="52.3" y1="443" x2="116.4" y2="406" />
+    <line x1="483.6" y1="194" x2="547.7" y2="157" />
+  </g>
+
+  <!-- 24 Ornamental Sunburst Rays -->
+  <g stroke="#FFF8DC" stroke-opacity="0.88" stroke-width="1.6">
+    <line x1="300" y1="22" x2="300" y2="42" />
+    <line x1="300" y1="558" x2="300" y2="578" />
+    <line x1="22" y1="300" x2="42" y2="300" />
+    <line x1="558" y1="300" x2="578" y2="300" />
+    <g transform="rotate(15 300 300)">
+      <line x1="300" y1="24" x2="300" y2="38" />
+      <line x1="300" y1="562" x2="300" y2="576" />
+      <line x1="24" y1="300" x2="38" y2="300" />
+      <line x1="562" y1="300" x2="576" y2="300" />
+    </g>
+    <g transform="rotate(45 300 300)">
+      <line x1="300" y1="24" x2="300" y2="40" />
+      <line x1="300" y1="560" x2="300" y2="576" />
+      <line x1="24" y1="300" x2="40" y2="300" />
+      <line x1="560" y1="300" x2="576" y2="300" />
+    </g>
+    <g transform="rotate(75 300 300)">
+      <line x1="300" y1="24" x2="300" y2="38" />
+      <line x1="300" y1="562" x2="300" y2="576" />
+      <line x1="24" y1="300" x2="38" y2="300" />
+      <line x1="562" y1="300" x2="576" y2="300" />
+    </g>
+  </g>
+
+  <!-- 12 Pure-Gold Celestial Star & Diamond Symbols (renders identically across all OS/browsers) -->
+  <g fill="#FFF3C4" fill-opacity="0.95">
+    <g transform="rotate(15 300 300)"><path d="M300 31l4 9 9 4-9 4-4 9-4-9-9-4 9-4z" /></g>
+    <g transform="rotate(45 300 300)"><polygon points="300,32 308,44 300,56 292,44" /></g>
+    <g transform="rotate(75 300 300)"><path d="M300 31l4 9 9 4-9 4-4 9-4-9-9-4 9-4z" /></g>
+    <g transform="rotate(105 300 300)"><polygon points="300,32 308,44 300,56 292,44" /></g>
+    <g transform="rotate(135 300 300)"><path d="M300 31l4 9 9 4-9 4-4 9-4-9-9-4 9-4z" /></g>
+    <g transform="rotate(165 300 300)"><polygon points="300,32 308,44 300,56 292,44" /></g>
+    <g transform="rotate(195 300 300)"><path d="M300 31l4 9 9 4-9 4-4 9-4-9-9-4 9-4z" /></g>
+    <g transform="rotate(225 300 300)"><polygon points="300,32 308,44 300,56 292,44" /></g>
+    <g transform="rotate(255 300 300)"><path d="M300 31l4 9 9 4-9 4-4 9-4-9-9-4 9-4z" /></g>
+    <g transform="rotate(285 300 300)"><polygon points="300,32 308,44 300,56 292,44" /></g>
+    <g transform="rotate(315 300 300)"><path d="M300 31l4 9 9 4-9 4-4 9-4-9-9-4 9-4z" /></g>
+    <g transform="rotate(345 300 300)"><polygon points="300,32 308,44 300,56 292,44" /></g>
+  </g>
+
+  <!-- 12 Sacred Dots along Inner Ring -->
+  <g fill="#FFF3C4">
+    <circle cx="300" cy="56" r="4.2" />
+    <circle cx="422" cy="89" r="4.2" />
+    <circle cx="511" cy="178" r="4.2" />
+    <circle cx="544" cy="300" r="4.2" />
+    <circle cx="511" cy="422" r="4.2" />
+    <circle cx="422" cy="511" r="4.2" />
+    <circle cx="300" cy="544" r="4.2" />
+    <circle cx="178" cy="511" r="4.2" />
+    <circle cx="89" cy="422" r="4.2" />
+    <circle cx="56" cy="300" r="4.2" />
+    <circle cx="89" cy="178" r="4.2" />
+    <circle cx="178" cy="89" r="4.2" />
+  </g>
+
+  <!-- Delicate 12-Pointed Star Mandala Geometry -->
+  <g stroke="#FFE082" stroke-opacity="0.38" stroke-width="1.2">
+    <polygon points="300,88 483,406 117,406" />
+    <polygon points="300,512 117,194 483,194" />
+    <polygon points="512,300 194,483 194,117" />
+    <polygon points="88,300 406,117 406,483" />
+  </g>
+</svg>

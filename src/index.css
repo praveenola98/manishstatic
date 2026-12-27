@@ -83,3 +83,120 @@ body {
     animation: none !important;
   }
 }
+
+/* Talk With Astro Manish Landing Page */
+.talk-page {
+  font-family: 'Outfit', 'Karla', system-ui, -apple-system, sans-serif;
+  background: linear-gradient(180deg, #980000 0%, #c83200 38%, #f2a100 78%, #ffc600 100%);
+}
+
+@keyframes talk-spin {
+  0% {
+    transform: rotate(0deg);
+  }
+  100% {
+    transform: rotate(360deg);
+  }
+}
+
+@keyframes talk-phone-flash {
+  0% {
+    color: #f7b700;
+  }
+  50% {
+    color: #fff6df;
+  }
+  100% {
+    color: #f3af00;
+  }
+}
+
+@keyframes talk-pulse-green {
+  0% {
+    box-shadow: 0 0 0 0 rgba(82, 154, 1, 0.25);
+  }
+  70% {
+    box-shadow: 0 0 0 11px rgba(82, 154, 1, 0);
+  }
+  100% {
+    box-shadow: 0 0 0 0 rgba(82, 154, 1, 0);
+  }
+}
+
+@keyframes talk-arrow-nudge {
+  from {
+    transform: translateX(0);
+    opacity: 1;
+  }
+  to {
+    transform: translateX(7px);
+    opacity: 0.72;
+  }
+}
+
+@keyframes talk-wa-ripple {
+  0% {
+    box-shadow: 0 0 0 0 rgba(255, 255, 255, 0.65);
+  }
+  100% {
+    box-shadow: 0 0 0 18px rgba(255, 255, 255, 0);
+  }
+}
+
+@keyframes talk-wa-wobble {
+  0%, 55%, 100% {
+    transform: rotate(0deg);
+  }
+  10% {
+    transform: rotate(10deg);
+  }
+  20% {
+    transform: rotate(-10deg);
+  }
+  30% {
+    transform: rotate(10deg);
+  }
+  40% {
+    transform: rotate(-8deg);
+  }
+}
+
+.talk-spin-slow {
+  animation: talk-spin 30s linear infinite;
+}
+
+.talk-spin-badge {
+  animation: talk-spin 20s linear infinite;
+}
+
+.talk-phone-flash {
+  animation: talk-phone-flash 0.9s ease-in-out infinite;
+}
+
+.talk-pulse-green {
+  animation: talk-pulse-green 1.8s ease-out infinite;
+}
+
+.talk-arrow-nudge {
+  animation: talk-arrow-nudge 0.6s ease-in-out infinite alternate;
+}
+
+.talk-wa-ripple {
+  animation: talk-wa-ripple 1.2s ease-out infinite;
+}
+
+.talk-wa-wobble {
+  animation: talk-wa-wobble 1.4s ease-in-out infinite;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .talk-spin-slow,
+  .talk-spin-badge,
+  .talk-phone-flash,
+  .talk-pulse-green,
+  .talk-arrow-nudge,
+  .talk-wa-ripple,
+  .talk-wa-wobble {
+    animation: none !important;
+  }
+}
