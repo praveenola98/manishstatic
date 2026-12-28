@@ -7,6 +7,7 @@ import {
 } from './data/siteData';
 import { PublicWebsite } from './components/PublicWebsite';
 import { TalkWithAstroManishPage } from './components/TalkWithAstroManishPage';
+import { IndiaAstroManishPage } from './components/IndiaAstroManishPage';
 
 declare global {
   interface Window {
@@ -16,6 +17,7 @@ declare global {
 
 const LANG_STORAGE_KEY = 'manish_astrology_lang';
 const TALK_PAGE_PATH = '/talk-with-astro-manish';
+const INDIA_PAGE_PATH = '/india-astro-manish';
 const GA_MEASUREMENT_ID = 'G-39Y4KXX5NG';
 
 function isTalkPagePath(pathname: string): boolean {
@@ -23,10 +25,22 @@ function isTalkPagePath(pathname: string): boolean {
   return normalized === TALK_PAGE_PATH;
 }
 
+function isIndiaPagePath(pathname: string): boolean {
+  const normalized = pathname.replace(/\/+$/, '').toLowerCase();
+  return normalized === INDIA_PAGE_PATH;
+}
+
+function getNormalizedRoute(pathname: string): string {
+  if (isTalkPagePath(pathname)) return TALK_PAGE_PATH;
+  if (isIndiaPagePath(pathname)) return INDIA_PAGE_PATH;
+  return pathname || '/';
+}
+
 export default function App() {
   const [currentPath, setCurrentPath] = useState<string>(() => {
-    if (typeof window !== 'undefined' && isTalkPagePath(window.location.pathname)) {
-      return TALK_PAGE_PATH;
+    if (typeof window !== 'undefined') {
+      if (isTalkPagePath(window.location.pathname)) return TALK_PAGE_PATH;
+      if (isIndiaPagePath(window.location.pathname)) return INDIA_PAGE_PATH;
     }
     return '/';
   });
@@ -54,6 +68,14 @@ export default function App() {
           window.history.replaceState(window.history.state, '', TALK_PAGE_PATH);
         }
         setCurrentPath(TALK_PAGE_PATH);
+      } else if (isIndiaPagePath(window.location.pathname)) {
+        if (!window.history.state?.indiaGuard) {
+          window.history.replaceState({ page: 'home-fallback' }, '', '/');
+          window.history.pushState({ page: 'india', indiaGuard: true }, '', INDIA_PAGE_PATH);
+        } else if (window.location.pathname !== INDIA_PAGE_PATH) {
+          window.history.replaceState(window.history.state, '', INDIA_PAGE_PATH);
+        }
+        setCurrentPath(INDIA_PAGE_PATH);
       } else {
         if (window.location.pathname !== '/' || window.location.hash) {
           window.history.replaceState({}, '', '/');
@@ -69,7 +91,7 @@ export default function App() {
 
     const onPopState = () => {
       const path = window.location.pathname || '/';
-      setCurrentPath(isTalkPagePath(path) ? TALK_PAGE_PATH : path);
+      setCurrentPath(getNormalizedRoute(path));
       window.scrollTo({ top: 0, left: 0, behavior: 'instant' });
     };
     window.addEventListener('popstate', onPopState);
@@ -92,7 +114,11 @@ export default function App() {
 
   const navigate = (nextPath: string) => {
     if (window.location.pathname !== nextPath) {
-      const state = isTalkPagePath(nextPath) ? { page: 'talk', talkGuard: true } : {};
+      const state = isTalkPagePath(nextPath)
+        ? { page: 'talk', talkGuard: true }
+        : isIndiaPagePath(nextPath)
+          ? { page: 'india', indiaGuard: true }
+          : {};
       window.history.pushState(state, '', nextPath);
       setCurrentPath(nextPath);
       window.scrollTo(0, 0);
@@ -108,6 +134,10 @@ export default function App() {
 
   if (isTalkPagePath(currentPath)) {
     return <TalkWithAstroManishPage />;
+  }
+
+  if (isIndiaPagePath(currentPath)) {
+    return <IndiaAstroManishPage />;
   }
 
   return (

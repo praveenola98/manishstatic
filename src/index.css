@@ -200,3 +200,99 @@ body {
     animation: none !important;
   }
 }
+
+/* India Astro Manish Landing Page */
+.india-page {
+  position: relative;
+  font-family: 'Outfit', 'Karla', system-ui, -apple-system, sans-serif;
+  background: linear-gradient(301deg, #412400, #000000);
+}
+
+.india-page::before {
+  content: '';
+  position: fixed;
+  inset: 0;
+  opacity: 0.09;
+  pointer-events: none;
+  z-index: 0;
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='220' height='220' viewBox='0 0 220 220' fill='none' stroke='%23ffce6b' stroke-width='0.9'%3E%3Ccircle cx='110' cy='110' r='82' stroke-dasharray='4 6'/%3E%3Ccircle cx='110' cy='110' r='56'/%3E%3Ccircle cx='110' cy='110' r='18'/%3E%3Cpath d='M110 14V206M14 110H206M42 42L178 178M178 42L42 178' stroke-opacity='0.45'/%3E%3Cpolygon points='110,54 158,138 62,138' stroke-opacity='0.5'/%3E%3Cpolygon points='110,166 62,82 158,82' stroke-opacity='0.5'/%3E%3Ccircle cx='28' cy='34' r='2' fill='%23ffce6b'/%3E%3Ccircle cx='192' cy='46' r='1.5' fill='%23ffce6b'/%3E%3Ccircle cx='34' cy='186' r='1.5' fill='%23ffce6b'/%3E%3Ccircle cx='188' cy='180' r='2' fill='%23ffce6b'/%3E%3C/svg%3E");
+  background-repeat: repeat;
+  background-size: 220px 220px;
+}
+
+.india-form-card {
+  position: relative;
+  border-radius: 24px;
+  background: linear-gradient(45deg, #510900, #000000);
+  box-shadow:
+    0 0 0 1px rgba(255, 50, 0, 0.08),
+    0 0 24px rgba(255, 90, 0, 0.2),
+    0 0 60px rgba(255, 50, 0, 0.08),
+    inset 0 1px 0 rgba(255, 150, 50, 0.08);
+  overflow: hidden;
+}
+
+.india-form-card::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  border-radius: 24px;
+  padding: 4px;
+  background: linear-gradient(90deg, transparent, #ffce40, #ff9500, transparent);
+  background-size: 300% 100%;
+  animation: india-border-move 5s linear infinite;
+  -webkit-mask: linear-gradient(#fff 0 0) content-box, linear-gradient(#fff 0 0);
+  -webkit-mask-composite: xor;
+  mask-composite: exclude;
+  pointer-events: none;
+}
+
+.india-free-float {
+  animation: india-updown 10s infinite ease-in-out;
+}
+
+.india-submit-btn {
+  background: linear-gradient(135deg, #ff8c00 0%, #ffb300 50%, #ffd54f 100%);
+  box-shadow: 0 0 15px rgba(255, 153, 0, 0.35);
+  transition: transform 0.2s cubic-bezier(0.16, 1, 0.3, 1), box-shadow 0.2s ease, background 0.2s ease;
+}
+
+.india-submit-btn:hover {
+  background: linear-gradient(135deg, #ffa000 0%, #ffd54f 100%);
+  box-shadow: 0 0 25px rgba(255, 165, 0, 0.65);
+  transform: translateY(-2px);
+}
+
+.india-submit-btn:active {
+  transform: translateY(0);
+}
+
+@keyframes india-border-move {
+  from {
+    background-position: 100% 0;
+  }
+  to {
+    background-position: -200% 0;
+  }
+}
+
+@keyframes india-updown {
+  0%,
+  100% {
+    transform: translateY(0);
+  }
+  20% {
+    transform: translateY(6px);
+  }
+  80% {
+    transform: translateY(-6px);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .india-form-card::before,
+  .india-free-float {
+    animation: none !important;
+  }
+}
+
