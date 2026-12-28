@@ -27,7 +27,7 @@ export const INDIA_PAGE_CONFIG = {
 function buildWhatsAppUrl(name: string, dob: string, problem: string): string {
   const message = [
     'Namaskar Pandit Ji,',
-    'I would like to book my FREE consultation.',
+    
     '',
     `Full Name: ${name}`,
     `Date of Birth: ${dob}`,
