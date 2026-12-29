@@ -11,14 +11,25 @@ export const TALK_PAGE_CONFIG = {
   whatsappNumber: '919646072359',
   displayPhone: '+91-9646072359',
   whatsappMessage:
-    'Namaste Pandit Ji',
+    'Namaskar Pandit Ji, I want to consult about my love & relationship problem.',
   portraitImage: '/talk-assets/astro-manish.jpeg',
   zodiacWheelImage: '/talk-assets/astro-circle.svg',
+  googleAdsConversionSendTo: 'AW-18659700599/FB5rCN-Rt9cdEPfe0cFF',
 };
 
 const WHATSAPP_URL = `https://wa.me/${TALK_PAGE_CONFIG.whatsappNumber}?text=${encodeURIComponent(
   TALK_PAGE_CONFIG.whatsappMessage
 )}`;
+
+function trackWhatsAppConversion() {
+  if (typeof window !== 'undefined' && typeof window.gtag === 'function') {
+    window.gtag('event', 'conversion', {
+      send_to: TALK_PAGE_CONFIG.googleAdsConversionSendTo,
+      value: 1.0,
+      currency: 'INR',
+    });
+  }
+}
 
 function WhatsAppIcon({ className }: { className?: string }) {
   return (
@@ -63,36 +74,15 @@ export function TalkWithAstroManishPage() {
     };
   }, []);
 
-  // Clicking ANY non-anchor area on the page opens WhatsApp lead chat
-  const handlePageClick = (e: React.MouseEvent<HTMLDivElement>) => {
-    const target = e.target as HTMLElement | null;
-    if (target?.closest('a, button')) {
-      return; // Native <a> tag handles the WhatsApp navigation
-    }
-    const opened = window.open(WHATSAPP_URL, '_blank', 'noopener,noreferrer');
-    if (!opened) {
-      window.location.href = WHATSAPP_URL;
-    }
-  };
-
   return (
-    <div
-      className="talk-page min-h-[100dvh] w-full flex flex-col cursor-pointer select-none overflow-x-clip pb-[68px] sm:pb-[82px]"
-      onClick={handlePageClick}
-    >
+    <div className="talk-page min-h-[100dvh] w-full flex flex-col overflow-x-clip pb-[68px] sm:pb-[82px]">
       {/* Top Header Section */}
       <header className="w-full pt-3 sm:pt-5">
         <div className="w-[92%] max-w-7xl mx-auto pb-3 sm:pb-4">
           <div className="flex flex-col-reverse md:flex-row md:items-center md:justify-between gap-3 md:gap-6">
-            {/* Brand Lockup */}
+            {/* Brand Lockup (non-clickable to avoid accidental clicks while scrolling) */}
             <div className="flex justify-center md:justify-start md:flex-1 min-w-0">
-              <a
-                href={WHATSAPP_URL}
-                target="_blank"
-                rel="noopener noreferrer"
-                aria-label="Meet with Astro Manish on WhatsApp"
-                className="relative inline-flex items-center gap-2.5 sm:gap-3.5 text-left"
-              >
+              <div className="relative inline-flex items-center gap-2.5 sm:gap-3.5 text-left">
                 <span className="relative flex items-center justify-center w-14 h-14 sm:w-16 sm:h-16 shrink-0">
                   <span
                     className="talk-spin-badge absolute inset-0 flex items-center justify-center text-white/80 text-5xl sm:text-6xl leading-none pointer-events-none"
@@ -113,15 +103,16 @@ export function TalkWithAstroManishPage() {
                     Connect with Astrologers Anytime
                   </span>
                 </span>
-              </a>
+              </div>
             </div>
 
-            {/* Middle Live Badge (Tablet/Desktop matching reference) + Phone CTA */}
+            {/* Middle Live Badge (Tablet/Desktop) + Phone WhatsApp CTA */}
             <div className="flex flex-col md:flex-row items-center justify-center md:justify-end gap-3 md:gap-8 lg:gap-12 shrink-0">
               <a
                 href={WHATSAPP_URL}
                 target="_blank"
                 rel="noopener noreferrer"
+                onClick={trackWhatsAppConversion}
                 className="hidden md:inline-flex items-center gap-3.5 rounded-full bg-white px-5 py-2.5 border border-[#e0e0e0] shadow-md hover:scale-[1.02] transition-transform"
               >
                 <span className="leading-tight text-left">
@@ -142,6 +133,7 @@ export function TalkWithAstroManishPage() {
                 href={WHATSAPP_URL}
                 target="_blank"
                 rel="noopener noreferrer"
+                onClick={trackWhatsAppConversion}
                 aria-label={`Chat on WhatsApp ${TALK_PAGE_CONFIG.displayPhone}`}
                 className="inline-flex items-center gap-2.5 sm:gap-3.5"
               >
@@ -159,31 +151,20 @@ export function TalkWithAstroManishPage() {
           </div>
         </div>
 
-        {/* Full-Width Cream Banner Strip */}
-        <a
-          href={WHATSAPP_URL}
-          target="_blank"
-          rel="noopener noreferrer"
-          className="block w-full bg-[#fff1d2] border-y border-[#ffd89c]/70 py-1.5 sm:py-2 px-4 shadow-sm"
-        >
+        {/* Full-Width Cream Banner Strip (non-clickable) */}
+        <div className="block w-full bg-[#fff1d2] border-y border-[#ffd89c]/70 py-1.5 sm:py-2 px-4 shadow-sm">
           <p className="w-[92%] max-w-7xl mx-auto text-center md:text-left text-[19px] sm:text-2xl lg:text-[30px] font-bold text-[#850502] leading-snug">
             Solve your all problems with us!
           </p>
-        </a>
+        </div>
       </header>
 
       {/* Main Hero Section */}
       <main className="flex-1 flex items-center w-full py-4 sm:py-8 lg:py-10 pb-20 lg:pb-10">
         <div className="w-[92%] max-w-7xl mx-auto grid grid-cols-1 lg:grid-cols-12 items-center gap-4 sm:gap-6 lg:gap-10">
-          {/* Portrait + Rotating Zodiac Wheel (First on mobile for exact reference visual impact!) */}
+          {/* Portrait + Rotating Zodiac Wheel (non-clickable visual so scrolling never triggers accidental conversions) */}
           <div className="lg:col-span-5 order-1 lg:order-2 flex items-center justify-center">
-            <a
-              href={WHATSAPP_URL}
-              target="_blank"
-              rel="noopener noreferrer"
-              aria-label="Talk with Astro Manish on WhatsApp"
-              className="relative flex items-center justify-center w-[256px] h-[256px] sm:w-[370px] sm:h-[370px] lg:w-[440px] lg:h-[440px] xl:w-[480px] xl:h-[480px]"
-            >
+            <div className="relative flex items-center justify-center w-[256px] h-[256px] sm:w-[370px] sm:h-[370px] lg:w-[440px] lg:h-[440px] xl:w-[480px] xl:h-[480px]">
               {/* Rotating Golden Zodiac Wheel */}
               <img
                 src={TALK_PAGE_CONFIG.zodiacWheelImage}
@@ -218,17 +199,12 @@ export function TalkWithAstroManishPage() {
                   </div>
                 )}
               </div>
-            </a>
+            </div>
           </div>
 
-          {/* Copy + Primary CTA (Left on desktop, neatly centered below portrait on mobile) */}
+          {/* Copy + Primary WhatsApp CTA Button */}
           <div className="lg:col-span-7 order-2 lg:order-1 text-center lg:text-left">
-            <a
-              href={WHATSAPP_URL}
-              target="_blank"
-              rel="noopener noreferrer"
-              className="inline-flex flex-col items-center lg:items-start gap-3 sm:gap-4"
-            >
+            <div className="inline-flex flex-col items-center lg:items-start gap-3 sm:gap-4">
               <span className="inline-block rounded-full bg-[#b8301a] px-6 py-1.5 text-base sm:text-xl font-semibold uppercase tracking-[0.14em] text-white shadow-[0_0_12px_rgba(251,255,161,0.45)]">
                 Solve Your
               </span>
@@ -242,11 +218,17 @@ export function TalkWithAstroManishPage() {
                 perfect match.
               </p>
 
-              <span className="mt-1 inline-flex items-center gap-3 rounded-full bg-[#9e0b00] hover:bg-[#7d0900] px-7 sm:px-9 py-3 sm:py-3.5 text-xl sm:text-2xl font-semibold text-white shadow-[0_10px_24px_rgba(94,13,22,0.42)] transition-transform hover:scale-[1.02]">
+              <a
+                href={WHATSAPP_URL}
+                target="_blank"
+                rel="noopener noreferrer"
+                onClick={trackWhatsAppConversion}
+                className="mt-1 inline-flex items-center gap-3 rounded-full bg-[#9e0b00] hover:bg-[#7d0900] px-7 sm:px-9 py-3 sm:py-3.5 text-xl sm:text-2xl font-semibold text-white shadow-[0_10px_24px_rgba(94,13,22,0.42)] transition-transform hover:scale-[1.02]"
+              >
                 <WhatsAppIcon className="w-7 h-7 sm:w-8 sm:h-8 text-[#f6b600] shrink-0" />
                 <span className="whitespace-nowrap">Talk With Astro Now</span>
-              </span>
-            </a>
+              </a>
+            </div>
           </div>
         </div>
       </main>
@@ -256,6 +238,7 @@ export function TalkWithAstroManishPage() {
         href={WHATSAPP_URL}
         target="_blank"
         rel="noopener noreferrer"
+        onClick={trackWhatsAppConversion}
         aria-label="Start WhatsApp chat (1 new message)"
         className="talk-wa-ripple fixed right-3.5 sm:right-8 bottom-[70px] sm:bottom-[90px] z-50 w-13 h-13 sm:w-[68px] sm:h-[68px] rounded-full bg-[#03bd00] hover:bg-[#029e00] text-white flex items-center justify-center shadow-2xl transition-transform hover:scale-105"
       >
@@ -270,6 +253,7 @@ export function TalkWithAstroManishPage() {
         href={WHATSAPP_URL}
         target="_blank"
         rel="noopener noreferrer"
+        onClick={trackWhatsAppConversion}
         className="fixed bottom-0 left-0 right-0 z-40 w-full bg-[#008000] hover:bg-[#006b00] text-white py-3 sm:py-3.5 px-4 flex items-center justify-center gap-3 sm:gap-4 shadow-[0_-4px_18px_rgba(0,0,0,0.28)] transition-colors"
       >
         <WhatsAppIcon className="talk-arrow-nudge w-8 h-8 sm:w-10 sm:h-10 text-white shrink-0" />
