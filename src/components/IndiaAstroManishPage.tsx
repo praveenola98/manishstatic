@@ -7,8 +7,8 @@ import { FormEvent, useEffect, useState } from 'react';
  * - Change whatsappNumber (with country code, digits only) or displayPhone anytime.
  */
 export const INDIA_PAGE_CONFIG = {
-  whatsappNumber: '919001449259',
-  displayPhone: '+91-9001449259',
+  whatsappNumber: '919521772359',
+  displayPhone: '+91-9521772359',
   brandName: 'Astro Manish',
   subtitle: 'Love • Relationship • Husband Wife',
   portraitImage: '/talk-assets/astro-manish.jpeg',
