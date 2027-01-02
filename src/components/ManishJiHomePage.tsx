@@ -2,13 +2,12 @@ import { useEffect, useState } from 'react';
 
 /**
  * Easy VS Code edit config for /manishji008
- * - Background portrait: public/talk-assets/astro-manish.jpeg
+ * - Background image: public/talk-assets/astro-manish.jpeg
  */
 export const MANISHJI_PAGE_CONFIG = {
   brandTitle: 'Astrologer Manish Ji',
   kicker: 'Vedic Astrology · Private Consultation',
   whatsappNumber: '919521772359',
-  displayPhone: '+91 95217 72359',
   whatsappMessage: 'namaste pandit ji',
   buttonLabel: 'START FREE CHAT',
   helperText: 'Click here to start free chat on WhatsApp',
@@ -19,8 +18,6 @@ export const MANISHJI_PAGE_CONFIG = {
 const WHATSAPP_URL = `https://wa.me/+${MANISHJI_PAGE_CONFIG.whatsappNumber}?text=${encodeURIComponent(
   MANISHJI_PAGE_CONFIG.whatsappMessage
 )}`;
-
-const TEL_URL = `tel:+${MANISHJI_PAGE_CONFIG.whatsappNumber}`;
 
 function WhatsAppIcon({ className }: { className?: string }) {
   return (
@@ -77,7 +74,7 @@ export function ManishJiHomePage() {
 
   return (
     <div className="relative h-[100dvh] min-h-[600px] w-full overflow-hidden bg-[#1D0F04] text-[#FCF7EE] font-body flex flex-col justify-between">
-      {/* Full-Screen Background Portrait */}
+      {/* Full-Screen Background Image */}
       {!imageFailed && (
         <div className="pointer-events-none absolute inset-0" aria-hidden="true">
           {/* Desktop ambient warm blurred backdrop extending edge-to-edge */}
@@ -91,7 +88,7 @@ export function ManishJiHomePage() {
             className="hidden md:block absolute inset-0 h-full w-full object-cover object-[50%_28%] scale-110 blur-2xl brightness-[0.58] saturate-[1.05]"
           />
 
-          {/* Mobile edge-to-edge full-screen portrait */}
+          {/* Mobile edge-to-edge full-screen background */}
           <img
             src={MANISHJI_PAGE_CONFIG.portraitImage}
             alt="Astrologer Manish Ji"
@@ -105,7 +102,7 @@ export function ManishJiHomePage() {
             className="absolute inset-0 h-full w-full object-cover object-[50%_18%] md:hidden"
           />
 
-          {/* Desktop sharp centered portrait seamlessly feathered into the ambient backdrop */}
+          {/* Desktop sharp centered image seamlessly feathered into the ambient backdrop */}
           <img
             src={MANISHJI_PAGE_CONFIG.portraitImage}
             alt="Astrologer Manish Ji"
@@ -127,7 +124,7 @@ export function ManishJiHomePage() {
         </div>
       )}
 
-      {/* Measured top & bottom gradient scrims keeping the face completely clear and bright */}
+      {/* Measured top & bottom gradient scrims keeping the faces completely clear and bright */}
       <div
         className="pointer-events-none absolute inset-x-0 top-0 h-[32%] bg-gradient-to-b from-[#140902]/80 via-[#140902]/38 to-transparent"
         aria-hidden="true"
@@ -137,7 +134,7 @@ export function ManishJiHomePage() {
         aria-hidden="true"
       />
 
-      {/* Top-Center Brand Title cleanly framed inside the arch above the portrait */}
+      {/* Top-Center Brand Title */}
       <header className="relative z-10 flex w-full flex-col items-center px-5 pt-7 text-center sm:px-8 sm:pt-8">
         <p className="text-[12px] sm:text-[13px] font-medium tracking-[0.06em] text-[#DFBE73] drop-shadow-[0_2px_8px_rgba(0,0,0,0.75)]">
           {MANISHJI_PAGE_CONFIG.kicker}
@@ -153,8 +150,8 @@ export function ManishJiHomePage() {
         </div>
       </header>
 
-      {/* Bottom-Centered WhatsApp CTA leaving Manish Ji's face fully unobstructed */}
-      <main className="relative z-10 mt-auto flex w-full flex-col items-center px-5 pb-9 text-center sm:px-8 sm:pb-12">
+      {/* Bottom-Centered WhatsApp CTA */}
+      <main className="relative z-10 mt-auto flex w-full flex-col items-center px-5 pb-10 text-center sm:px-8 sm:pb-12">
         <div className="flex max-w-[540px] flex-col items-center">
           <p className="text-[15px] sm:text-[17px] leading-[1.5] text-[#FCF7EE]/95 drop-shadow-[0_2px_10px_rgba(0,0,0,0.85)]">
             {MANISHJI_PAGE_CONFIG.subtitle}
@@ -173,24 +170,6 @@ export function ManishJiHomePage() {
           <p className="mt-3.5 text-[14px] sm:text-[15px] font-semibold text-[#FCF7EE] drop-shadow-[0_2px_10px_rgba(0,0,0,0.9)]">
             {MANISHJI_PAGE_CONFIG.helperText}
           </p>
-
-          <div className="mt-2 flex flex-wrap items-center justify-center gap-x-2.5 gap-y-1 text-[13px] sm:text-[14px] text-[#FCF7EE]/85">
-            <a
-              href={TEL_URL}
-              className="whitespace-nowrap font-semibold lining-nums tabular-nums text-[#DFBE73] hover:text-white underline decoration-[#DFBE73]/60 underline-offset-4 transition-colors"
-            >
-              {MANISHJI_PAGE_CONFIG.displayPhone}
-            </a>
-            <span aria-hidden="true" className="text-[#DFBE73]/55">
-              ·
-            </span>
-            <a
-              href="/"
-              className="whitespace-nowrap text-[#FCF7EE]/80 hover:text-[#DFBE73] transition-colors"
-            >
-              Main Website
-            </a>
-          </div>
         </div>
       </main>
     </div>
