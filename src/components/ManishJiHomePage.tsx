@@ -136,6 +136,12 @@ export function ManishJiHomePage() {
     };
   }, []);
 
+  const handleWhatsAppClick = () => {
+    if (typeof window !== 'undefined' && typeof window.fbq === 'function') {
+      window.fbq('track', 'Lead');
+    }
+  };
+
   return (
     <div className="relative h-[100dvh] min-h-[600px] w-full overflow-hidden bg-[#1D0F04] text-[#FCF7EE] font-body flex flex-col justify-between">
       {/* Full-Screen Background Image */}
@@ -225,6 +231,7 @@ export function ManishJiHomePage() {
             href={WHATSAPP_URL}
             target="_blank"
             rel="noopener noreferrer"
+            onClick={handleWhatsAppClick}
             className="mt-5 inline-flex min-h-[58px] items-center justify-center gap-3 rounded-xl bg-[#168A41] px-9 sm:px-11 py-4 text-[18px] sm:text-[20px] font-bold tracking-[0.02em] text-white shadow-[0_14px_34px_-8px_rgba(0,0,0,0.6),0_0_0_1px_rgba(255,255,255,0.22)_inset] hover:bg-[#137236] active:translate-y-[1px] transition-[background-color,transform] duration-150 whitespace-nowrap focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-[#DFBE73]"
           >
             <WhatsAppIcon className="h-6 w-6 shrink-0" />
