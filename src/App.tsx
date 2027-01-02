@@ -9,6 +9,7 @@ import { PublicWebsite } from './components/PublicWebsite';
 import { TalkWithAstroManishPage } from './components/TalkWithAstroManishPage';
 import { IndiaAstroManishPage } from './components/IndiaAstroManishPage';
 import { ManishJiHomePage } from './components/ManishJiHomePage';
+import { ManishJi009Page } from './components/ManishJi009Page';
 
 declare global {
   interface Window {
@@ -20,6 +21,7 @@ const LANG_STORAGE_KEY = 'manish_astrology_lang';
 const TALK_PAGE_PATH = '/talk-with-astro-manish';
 const INDIA_PAGE_PATH = '/india-astro-manish';
 const MANISHJI_PAGE_PATH = '/manishji008';
+const MANISHJI_009_PAGE_PATH = '/manishji009';
 const GA_MEASUREMENT_ID = 'G-39Y4KXX5NG';
 
 function isTalkPagePath(pathname: string): boolean {
@@ -37,10 +39,16 @@ function isManishJiPagePath(pathname: string): boolean {
   return normalized === MANISHJI_PAGE_PATH;
 }
 
+function isManishJi009PagePath(pathname: string): boolean {
+  const normalized = pathname.replace(/\/+$/, '').toLowerCase();
+  return normalized === MANISHJI_009_PAGE_PATH;
+}
+
 function getNormalizedRoute(pathname: string): string {
   if (isTalkPagePath(pathname)) return TALK_PAGE_PATH;
   if (isIndiaPagePath(pathname)) return INDIA_PAGE_PATH;
   if (isManishJiPagePath(pathname)) return MANISHJI_PAGE_PATH;
+  if (isManishJi009PagePath(pathname)) return MANISHJI_009_PAGE_PATH;
   return pathname || '/';
 }
 
@@ -50,6 +58,7 @@ export default function App() {
       if (isTalkPagePath(window.location.pathname)) return TALK_PAGE_PATH;
       if (isIndiaPagePath(window.location.pathname)) return INDIA_PAGE_PATH;
       if (isManishJiPagePath(window.location.pathname)) return MANISHJI_PAGE_PATH;
+      if (isManishJi009PagePath(window.location.pathname)) return MANISHJI_009_PAGE_PATH;
     }
     return '/';
   });
@@ -93,6 +102,14 @@ export default function App() {
           window.history.replaceState(window.history.state, '', MANISHJI_PAGE_PATH);
         }
         setCurrentPath(MANISHJI_PAGE_PATH);
+      } else if (isManishJi009PagePath(window.location.pathname)) {
+        if (!window.history.state?.manishJi009Guard) {
+          window.history.replaceState({ page: 'home-fallback' }, '', '/');
+          window.history.pushState({ page: 'manishji009', manishJi009Guard: true }, '', MANISHJI_009_PAGE_PATH);
+        } else if (window.location.pathname !== MANISHJI_009_PAGE_PATH) {
+          window.history.replaceState(window.history.state, '', MANISHJI_009_PAGE_PATH);
+        }
+        setCurrentPath(MANISHJI_009_PAGE_PATH);
       } else {
         if (window.location.pathname !== '/' || window.location.hash) {
           window.history.replaceState({}, '', '/');
@@ -137,7 +154,9 @@ export default function App() {
           ? { page: 'india', indiaGuard: true }
           : isManishJiPagePath(nextPath)
             ? { page: 'manishji', manishJiGuard: true }
-            : {};
+            : isManishJi009PagePath(nextPath)
+              ? { page: 'manishji009', manishJi009Guard: true }
+              : {};
       window.history.pushState(state, '', nextPath);
       setCurrentPath(nextPath);
       window.scrollTo(0, 0);
@@ -161,6 +180,10 @@ export default function App() {
 
   if (isManishJiPagePath(currentPath)) {
     return <ManishJiHomePage />;
+  }
+
+  if (isManishJi009PagePath(currentPath)) {
+    return <ManishJi009Page />;
   }
 
   return (
