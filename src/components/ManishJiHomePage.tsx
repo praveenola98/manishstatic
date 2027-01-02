@@ -1,5 +1,20 @@
 import { useEffect, useState } from 'react';
 
+declare global {
+  interface Window {
+    fbq?: {
+      (...args: unknown[]): void;
+      callMethod?: (...args: unknown[]) => void;
+      queue: unknown[];
+      push: (...args: unknown[]) => void;
+      loaded: boolean;
+      version: string;
+    };
+    _fbq?: unknown;
+    __initializedMetaPixels?: Record<string, boolean>;
+  }
+}
+
 /**
  * Easy VS Code edit config for /manishji008
  * - Background image: public/talk-assets/astro-manish.jpeg
@@ -13,6 +28,7 @@ export const MANISHJI_PAGE_CONFIG = {
   helperText: 'Click here to start free chat on WhatsApp',
   subtitle: 'Love, marriage, career & family guidance',
   portraitImage: '/talk-assets/astro-manish.jpeg',
+  metaPixelId: '1610880960775682',
 };
 
 const WHATSAPP_URL = `https://wa.me/+${MANISHJI_PAGE_CONFIG.whatsappNumber}?text=${encodeURIComponent(
@@ -61,12 +77,60 @@ function GoldDivider() {
   );
 }
 
+function initMetaPixel(pixelId: string) {
+  if (typeof window === 'undefined' || !pixelId) return;
+
+  if (!window.fbq) {
+    const fbqFn = function (...args: unknown[]) {
+      if (fbqFn.callMethod) {
+        fbqFn.callMethod(...args);
+      } else {
+        fbqFn.queue.push(args);
+      }
+    } as NonNullable<Window['fbq']>;
+
+    fbqFn.push = fbqFn;
+    fbqFn.loaded = true;
+    fbqFn.version = '2.0';
+    fbqFn.queue = [];
+
+    window.fbq = fbqFn;
+    if (!window._fbq) {
+      window._fbq = fbqFn;
+    }
+
+    if (!document.getElementById('meta-pixel-script')) {
+      const script = document.createElement('script');
+      script.id = 'meta-pixel-script';
+      script.async = true;
+      script.src = 'https://connect.facebook.net/en_US/fbevents.js';
+      const firstScript = document.getElementsByTagName('script')[0];
+      if (firstScript?.parentNode) {
+        firstScript.parentNode.insertBefore(script, firstScript);
+      } else {
+        document.head.appendChild(script);
+      }
+    }
+  }
+
+  if (!window.__initializedMetaPixels) {
+    window.__initializedMetaPixels = {};
+  }
+  if (!window.__initializedMetaPixels[pixelId]) {
+    window.__initializedMetaPixels[pixelId] = true;
+    window.fbq('init', pixelId);
+  }
+
+  window.fbq('track', 'PageView');
+}
+
 export function ManishJiHomePage() {
   const [imageFailed, setImageFailed] = useState(false);
 
   useEffect(() => {
     const prevTitle = document.title;
     document.title = `${MANISHJI_PAGE_CONFIG.brandTitle} — WhatsApp Consultation`;
+    initMetaPixel(MANISHJI_PAGE_CONFIG.metaPixelId);
     return () => {
       document.title = prevTitle;
     };
